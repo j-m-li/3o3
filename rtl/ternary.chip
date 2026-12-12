@@ -1,0 +1,219 @@
+
+chip t_buf(out c, in a)
+{
+	case(a) {
+	't-: c = 't-;
+	't0: c = 't0;
+	't+: c = 't+;
+	}
+}
+
+chip sti(out c, in a)
+{
+	case(a) {
+	't-: c = 't+;
+	't0: c = 't0;
+	't+: c = 't-;
+	}
+}
+
+chip nti(out c, in a)
+{
+	case(a) {
+	't-: c = 't+;
+	't0: c = 't-;
+	't+: c = 't-;
+	}
+}
+
+chip pti(out c, in a)
+{
+	case(a) {
+	't-: c = 't+;
+	't0: c = 't+;
+	't+: c = 't-;
+	}
+}
+
+chip iszero(out c, in a)
+{
+	case(a) {
+	't-: c = 't-;
+	't0: c = 't+;
+	't+: c = 't-;
+	}
+}
+
+chip ici(out c, in a)
+{
+	case(a) {
+	't-: c = 't0;
+	't0: c = 't+;
+	't+: c = 't-;
+	}
+}
+
+chip dci(out c, in a)
+{
+	case(a) {
+	't-: c = 't+;
+	't0: c = 't-;
+	't+: c = 't0;
+	}
+}
+
+chip any (out c, in a, in b) {
+	case({a,b}) {
+	2't--: c = 't-;
+	2't-0: c = 't-;
+	2't-+: c = 't0;
+	2't0-: c = 't-;
+	2't00: c = 't0;
+	2't0+: c = 't+;
+	2't+-: c = 't0;
+	2't+0: c = 't+;
+	2't++: c = 't+;
+	}
+}
+
+chip cons (out c, in a, in b) {
+	case({a,b}) {
+	2't--: c = 't-;
+	2't-0: c = 't0;
+	2't-+: c = 't0;
+	2't0-: c = 't0;
+	2't00: c = 't0;
+	2't0+: c = 't0;
+	2't+-: c = 't0;
+	2't+0: c = 't0;
+	2't++: c = 't+;
+	}
+}
+
+chip t_sum (out c, in a, in b) {
+	case({a,b}) {
+	2't--: c = 't+;
+	2't-0: c = 't-;
+	2't-+: c = 't0;
+	2't0-: c = 't-;
+	2't00: c = 't0;
+	2't0+: c = 't+;
+	2't+-: c = 't0;
+	2't+0: c = 't+;
+	2't++: c = 't-;
+	}
+}
+
+chip t_xor (out c, in a, in b) {
+	case({a,b}) {
+	2't--: c = 't-;
+	2't-0: c = 't0;
+	2't-+: c = 't+;
+	2't0-: c = 't0;
+	2't00: c = 't0;
+	2't0+: c = 't0;
+	2't+-: c = 't+;
+	2't+0: c = 't0;
+	2't++: c = 't-;
+	}
+}
+
+chip t_or (out c, in a, in b) {
+	case({a,b}) {
+	2't--: c = 't-;
+	2't-0: c = 't0;
+	2't-+: c = 't+;
+	2't0-: c = 't0;
+	2't00: c = 't0;
+	2't0+: c = 't+;
+	2't+-: c = 't+;
+	2't+0: c = 't+;
+	2't++: c = 't+;
+	}
+}
+
+chip t_and(out c, in a, in b) {
+	case({a,b}) {
+	2't--: c = 't-;
+	2't-0: c = 't-;
+	2't-+: c = 't-;
+	2't0-: c = 't-;
+	2't00: c = 't0;
+	2't0+: c = 't0;
+	2't+-: c = 't-;
+	2't+0: c = 't0;
+	2't++: c = 't+;
+	}
+}
+
+/* flip-flop */
+chip t_dff(out q, in d, in clk) {
+	always @(posedge clk) {
+		q = d;
+	}
+}
+
+/* latch */
+chip t_dl(out q, in d, in e) {
+	case({e,d}) {
+	2't--: q = q;
+	2't-0: q = q;
+	2't-+: q = q;
+	2't0-: q = q;
+	2't00: q = q;
+	2't0+: q = q;
+	2't+-: q = 't-;
+	2't+0: q = 't0;
+	2't++: q = 't+;
+	}
+
+}
+
+chip t_hadder(out s, out c, in a, in cin) {
+	case({a,cin}) {
+	2't--: { c = 't-; s = 't+;}
+	2't-0: { c = 't0; s = 't-;}
+	2't-+: { c = 't0; s = 't0;}
+	2't0-: { c = 't0; s = 't-;}
+	2't00: { c = 't0; s = 't0;}
+	2't0+: { c = 't0; s = 't+;}
+	2't+-: { c = 't0; s = 't0;}
+	2't+0: { c = 't0; s = 't+;}
+	2't++: { c = 't+; s = 't-;}
+	}
+}
+
+chip t_fadder(out s, out c, in a, in b, in cin) {
+	case({a,b,cin}) {
+	3't---: {c = 't-; s = 't0;}
+	3't--0: {c = 't-; s = 't+;}
+	3't--+: {c = 't0; s = 't-;}
+	3't-0-: {c = 't-; s = 't+;}
+	3't-00: {c = 't0; s = 't-;}
+	3't-0+: {c = 't0; s = 't0;}
+	3't-+-: {c = 't0; s = 't-;}
+	3't-+0: {c = 't0; s = 't0;}
+	3't-++: {c = 't0; s = 't+;}
+
+	3't0--: {c = 't-; s = 't+;}
+	3't0-0: {c = 't0; s = 't-;}
+	3't0-+: {c = 't0; s = 't0;}
+	3't00-: {c = 't0; s = 't-;}
+	3't000: {c = 't0; s = 't0;}
+	3't00+: {c = 't0; s = 't+;}
+	3't0+-: {c = 't0; s = 't0;}
+	3't0+0: {c = 't0; s = 't+;}
+	3't0++: {c = 't+; s = 't-;}
+
+	3't+--: {c = 't0; s = 't-;}
+	3't+-0: {c = 't0; s = 't0;}
+	3't+-+: {c = 't0; s = 't+;}
+	3't+0-: {c = 't0; s = 't0;}
+	3't+00: {c = 't0; s = 't+;}
+	3't+0+: {c = 't+; s = 't-;}
+	3't++-: {c = 't0; s = 't+;}
+	3't++0: {c = 't+; s = 't-;}
+	3't+++: {c = 't+; s = 't0;}
+	}
+}
+
